@@ -5,5 +5,5 @@ export const site = {
   phoneDisplay: '(360) 555-0123', // TODO: real phone number
   phoneHref: 'tel:+13605550123', // TODO: real phone number
   email: 'hello@vortexiaq.com', // TODO: real email
-  areas: ['Longview', 'Woodland', 'Kalama'],
+  areas: ['Longview', 'Kelso', 'Woodland', 'Vancouver'],
 };

@@ -81,7 +81,7 @@ const faqs = [
     <section class="hero" data-parallax-layers>
       <div class="hero-copy container" data-parallax-layer="2">
         <h1>Mini-split deep cleaning</h1>
-        <p class="hero-sub">Longview · Woodland · Kalama</p>
+        <p class="hero-sub">Longview · Kelso · Woodland · Vancouver</p>
         <div class="hero-actions">
           <a href="#quote" class="btn btn-primary"><span class="long">Get my free quote</span><span class="short">Free quote</span></a>
           <a href={site.phoneHref} class="btn btn-ghost"><span class="long">Call {site.phoneDisplay}</span><span class="short">Call now</span></a>
@@ -282,7 +282,7 @@ const faqs = [
       <div class="container area-inner">
         <div class="area-card" data-reveal>
           <p class="eyebrow">Service area</p>
-          <h2 class="section-title">Proudly serving Longview, Woodland and Kalama</h2>
+          <h2 class="section-title">Proudly serving Longview, Kelso, Woodland and Vancouver</h2>
           <p class="section-lead">Close by but not on the list? Ask anyway. We often cover nearby towns.</p>
           <ul class="area-list">
             {site.areas.map((a) => (
@@ -322,7 +322,7 @@ const faqs = [
     <section class="final">
       <div class="container final-inner" data-reveal>
         <h2>Breathe easier this season.</h2>
-        <p>Book your mini-split deep cleaning in Longview, Woodland or Kalama.</p>
+        <p>Book your mini-split deep cleaning in Longview, Kelso, Woodland or the Vancouver area.</p>
         <div class="hero-actions">
           <a href="#quote" class="btn btn-primary"><span class="long">Get my free quote</span><span class="short">Free quote</span></a>
           <a href={site.phoneHref} class="btn btn-ghost"><span class="long">Call {site.phoneDisplay}</span><span class="short">Call now</span></a>
@@ -338,7 +338,7 @@ const faqs = [
       <p>
         <a href={site.phoneHref}>{site.phoneDisplay}</a> · <a href={`mailto:${site.email}`}>{site.email}</a>
       </p>
-      <p class="copy">© {new Date().getFullYear()} {site.name}. Serving Longview, Woodland &amp; Kalama, WA.</p>
+      <p class="copy">© {new Date().getFullYear()} {site.name}. Serving Longview, Kelso, Woodland &amp; Vancouver, WA.</p>
     </div>
   </footer>
 
@@ -566,7 +566,8 @@ const faqs = [
     }
     .hero-sub {
       margin-top: 10px;
-      font-size: 0.9375rem;
+      font-size: 0.875rem;
+      letter-spacing: 0;
     }
     .hero-actions {
       flex-wrap: nowrap;
@@ -605,7 +606,8 @@ const faqs = [
       display: none;
     }
     .announce {
-      font-size: 0.8125rem;
+      font-size: 0.75rem;
+      white-space: nowrap;
       padding: 7px 12px;
     }
     .announce a {
