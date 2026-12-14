@@ -836,6 +836,13 @@ const faqs = [
   .about {
     background: linear-gradient(180deg, var(--mist), var(--sky-2));
   }
+  /* Process and About share a background, so drop the doubled gap between them */
+  .process {
+    padding-bottom: clamp(32px, 4vw, 48px);
+  }
+  .about.section {
+    padding-top: clamp(32px, 4vw, 48px);
+  }
   .about-grid {
     display: grid;
     grid-template-columns: minmax(0, 420px) 1fr;
