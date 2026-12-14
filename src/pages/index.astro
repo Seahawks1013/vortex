@@ -5,7 +5,7 @@ import LeadForm from '../components/LeadForm.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import { site } from '../site';
 
-import logo from '../assets/logo-trim.png';
+import logo from '../assets/logo-iaq.png';
 import hero from '../assets/hero-center.png';
 import coilWash from '../assets/coil-wash.png';
 import wheelDirty from '../assets/wheel-dirty.png';
@@ -58,7 +58,7 @@ const faqs = [
     <div class="container">
       <nav class="nav" aria-label="Main">
         <a href={import.meta.env.BASE_URL} class="brand" aria-label="Vortex Air Care home">
-          <Image src={logo} alt="Vortex Air Care" width={180} loading="eager" />
+          <Image src={logo} alt="Vortex IAQ, Indoor Air Quality" width={180} loading="eager" />
         </a>
         <ul class="nav-links">
           <li><a href="#signs">Signs</a></li>
@@ -332,7 +332,7 @@ const faqs = [
 
   <footer class="footer">
     <div class="container footer-inner">
-      <Image src={logo} alt="Vortex Air Care" width={170} />
+      <Image src={logo} alt="Vortex IAQ, Indoor Air Quality" width={170} />
       <p>Mini-split &amp; HVAC deep cleaning. Cleaner air, better performance.</p>
       <p>
         <a href={site.phoneHref}>{site.phoneDisplay}</a> · <a href={`mailto:${site.email}`}>{site.email}</a>
