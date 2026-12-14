@@ -1,0 +1,274 @@
+---
+// Leads POST to PUBLIC_FORM_ENDPOINT (Formspree, Web3Forms, Netlify, etc.).
+// Set it in a .env file: PUBLIC_FORM_ENDPOINT=https://formspree.io/f/xxxxxxx
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+---
+
+<div class="lead-card" id="quote">
+  <div class="lead-head">
+    <h2 class="lead-title">Get your free quote</h2>
+    <p class="lead-sub">Tell us about your system. Jess will call or text you back, usually the same day.</p>
+  </div>
+
+  <form class="lead-form" data-endpoint={endpoint} novalidate>
+    <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <input type="hidden" name="_subject" value="New mini-split cleaning lead" />
+
+    <div class="field">
+      <label for="lf-name">Full name</label>
+      <input id="lf-name" name="name" type="text" autocomplete="name" required aria-describedby="lf-name-err" />
+      <p class="err" id="lf-name-err" role="alert"></p>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="lf-phone">Phone</label>
+        <input id="lf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="lf-phone-err" />
+        <p class="err" id="lf-phone-err" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="lf-email">Email <span class="opt">(optional)</span></label>
+        <input id="lf-email" name="email" type="email" autocomplete="email" aria-describedby="lf-email-err" />
+        <p class="err" id="lf-email-err" role="alert"></p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="lf-city">City</label>
+        <select id="lf-city" name="city" required aria-describedby="lf-city-err">
+          <option value="" selected disabled>Choose one</option>
+          <option>Longview</option>
+          <option>Woodland</option>
+          <option>Kalama</option>
+          <option>Somewhere nearby</option>
+        </select>
+        <p class="err" id="lf-city-err" role="alert"></p>
+      </div>
+      <div class="field">
+        <label for="lf-units">Indoor units</label>
+        <select id="lf-units" name="units">
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4 or more</option>
+          <option selected>Not sure</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="lf-msg">Anything we should know? <span class="opt">(optional)</span></label>
+      <textarea id="lf-msg" name="message" rows="3" placeholder="Musty smell, weak airflow, dripping, last cleaned..."></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary submit">
+      <span class="label">Request my quote</span>
+    </button>
+    <p class="fine">No spam, no obligation. We only use your info to reply about your quote.</p>
+  </form>
+
+  <div class="lead-done" hidden tabindex="-1">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><path d="m9 11 3 3L22 4"></path></svg>
+    <h3>Thanks, we got it.</h3>
+    <p>Jess will reach out shortly to set up your cleaning.</p>
+  </div>
+</div>
+
+<style>
+  .lead-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: clamp(24px, 4vw, 40px);
+    box-shadow: 0 30px 60px -30px rgba(11, 29, 54, 0.35);
+    scroll-margin-top: 110px;
+  }
+  .lead-title {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+  }
+  .lead-sub {
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+  .lead-form {
+    display: grid;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .row {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr 1fr;
+  }
+  @media (max-width: 560px) {
+    .row {
+      grid-template-columns: 1fr;
+    }
+  }
+  .field {
+    display: grid;
+    gap: 6px;
+  }
+  label {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .opt {
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(11, 29, 54, 0.16);
+    background: var(--white);
+    color: var(--navy);
+    font: 400 1rem/1.4 var(--font-body);
+    transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
+  }
+  textarea {
+    resize: vertical;
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(31, 111, 209, 0.18);
+  }
+  [aria-invalid='true'] {
+    border-color: #c62828;
+  }
+  .err {
+    color: #b3261e;
+    font-size: 0.8125rem;
+    min-height: 0;
+  }
+  .err:empty {
+    display: none;
+  }
+  .hp {
+    position: absolute;
+    left: -9999px;
+  }
+  .submit {
+    width: 100%;
+    min-height: 52px;
+    font-size: 1rem;
+    margin-top: 4px;
+  }
+  .submit[disabled] {
+    opacity: 0.7;
+    cursor: progress;
+  }
+  .fine {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    text-align: center;
+  }
+  .lead-done {
+    text-align: center;
+    padding: 32px 8px;
+    color: var(--navy);
+  }
+  .lead-done svg {
+    color: var(--blue);
+    margin: 0 auto 12px;
+  }
+  .lead-done h3 {
+    font-size: 1.75rem;
+  }
+  .lead-done p {
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+  :global(.form-error) {
+    color: #b3261e;
+    font-size: 0.875rem;
+    text-align: center;
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.lead-form');
+  const done = document.querySelector<HTMLElement>('.lead-done');
+
+  const setErr = (el: HTMLInputElement | HTMLSelectElement, msg: string) => {
+    const out = document.getElementById(el.getAttribute('aria-describedby') ?? '');
+    if (out) out.textContent = msg;
+    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  };
+
+  const check = (el: HTMLInputElement | HTMLSelectElement): boolean => {
+    const v = el.value.trim();
+    if (el.name === 'name' && !v) return setErr(el, 'Please add your name.'), false;
+    if (el.name === 'phone') {
+      const digits = v.replace(/\D/g, '');
+      if (digits.length < 10) return setErr(el, 'Please enter a 10-digit phone number.'), false;
+    }
+    if (el.name === 'email' && v && !/^\S+@\S+\.\S+$/.test(v))
+      return setErr(el, 'That email doesn’t look right.'), false;
+    if (el.name === 'city' && !v) return setErr(el, 'Pick the closest city.'), false;
+    setErr(el, '');
+    return true;
+  };
+
+  if (form && done) {
+    const fields = Array.from(
+      form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('#lf-name, #lf-phone, #lf-email, #lf-city'),
+    );
+    fields.forEach((f) => f.addEventListener('blur', () => f.value && check(f)));
+    fields.forEach((f) =>
+      f.addEventListener('input', () => f.getAttribute('aria-invalid') === 'true' && check(f)),
+    );
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const results = fields.map(check);
+      const firstBad = fields[results.indexOf(false)];
+      if (firstBad) {
+        firstBad.focus();
+        return;
+      }
+
+      const btn = form.querySelector<HTMLButtonElement>('.submit')!;
+      const label = btn.querySelector('.label')!;
+      btn.disabled = true;
+      label.textContent = 'Sending...';
+      form.querySelector('.form-error')?.remove();
+
+      try {
+        const endpoint = form.dataset.endpoint;
+        if (endpoint) {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' },
+          });
+          if (!res.ok) throw new Error(String(res.status));
+        } else {
+          console.warn('[LeadForm] PUBLIC_FORM_ENDPOINT is not set; lead was not sent.', Object.fromEntries(new FormData(form)));
+        }
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+      } catch {
+        const p = document.createElement('p');
+        p.className = 'form-error';
+        p.setAttribute('role', 'alert');
+        p.textContent = 'Something went wrong sending that. Please try again, or call us.';
+        btn.after(p);
+        btn.disabled = false;
+        label.textContent = 'Request my quote';
+      }
+    });
+  }
+</script>
